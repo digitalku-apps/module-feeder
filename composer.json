@@ -1,0 +1,49 @@
+{
+    "name": "digitalku-apps/module-feeder",
+    "description": "Digitalku Feeder: sync academic data to Neo Feeder PDDikti (queued, per-row status and error log, dry run).",
+    "type": "digitalku-module",
+    "license": "AGPL-3.0-only",
+    "homepage": "https://www.digitalku.com",
+    "keywords": [
+        "laravel",
+        "digitalku",
+        "feeder",
+        "pddikti",
+        "neo-feeder"
+    ],
+    "require": {
+        "php": "^8.4",
+        "digitalku-apps/core": "*"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.15",
+        "laravel/pint": "^1.32",
+        "orchestra/testbench": "^11.3",
+        "pestphp/pest": "^5.3",
+        "pestphp/pest-plugin-laravel": "^5.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Digitalku\\Modules\\Feeder\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Digitalku\\Modules\\Feeder\\Tests\\": "tests/"
+        }
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../../core"
+        }
+    ],
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
