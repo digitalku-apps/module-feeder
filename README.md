@@ -1,20 +1,20 @@
 # Module Feeder
 
-Sinkron data akademik ke **Neo Feeder PDDikti** (web service `ws/live2.php`).
+Syncs academic data to **Neo Feeder PDDikti** (the `ws/live2.php` web service).
 
-> Diuji dengan respons Feeder tiruan (`Http::fake`), **belum** ke server Neo Feeder asli.
+> Tested against simulated Feeder responses (`Http::fake`), **not yet** against a real Neo Feeder server.
 
-## Fitur
+## Features
 
-- **Pengaturan → Neo Feeder**: alamat, username, password (disimpan terenkripsi). Token `GetToken`
-  disimpan terenkripsi di cache dan diperbarui otomatis bila ditolak. Kredensial tidak pernah ditulis ke log.
-- **Sistem → Neo Feeder** (`feeder.sync.view` / `feeder.sync.run`): uji koneksi, pilih data, mode
-  **uji kering** (tanpa menghubungi Feeder), riwayat sinkron, log per baris (berhasil / galat / dilewati).
-- Sinkron bertahap lewat antrean: satu job per jenis data, berurutan sesuai dependensi.
-  Data yang tidak berubah sejak sinkron terakhir dilewati; ID Feeder per record disimpan di `dk_feeder_map`.
-- Galat koneksi menghentikan sinkron; galat per baris (data belum lengkap, ditolak Feeder) dicatat lalu lanjut.
+- **Settings → Neo Feeder**: address, username, password (stored encrypted). The `GetToken` token
+  is stored encrypted in the cache and refreshed automatically when rejected. Credentials are never written to logs.
+- **System → Neo Feeder** (`feeder.sync.view` / `feeder.sync.run`): test the connection, choose the data, a
+  **dry-run** mode (without contacting Feeder), the sync history, and a per-row log (succeeded / error / skipped).
+- Step-by-step sync through the queue: one job per data type, in order according to dependencies.
+  Data unchanged since the last sync is skipped; each record's Feeder ID is stored in `dk_feeder_map`.
+- A connection error stops the sync; a per-row error (incomplete data, rejected by Feeder) is recorded and the sync continues.
 
-## Mendaftarkan data (di aplikasi)
+## Registering data (in the application)
 
 ```php
 use Digitalku\Modules\Feeder\Contracts\FeederEntity;
@@ -22,4 +22,4 @@ use Digitalku\Modules\Feeder\Contracts\FeederEntity;
 $this->app->tag([MahasiswaEntity::class], FeederEntity::TAG);
 ```
 
-Lihat `src/Contracts/FeederEntity.php` dan `FeederContext` (`insert`, `update`, `get`, `ref`, `keep`).
+See `src/Contracts/FeederEntity.php` and `FeederContext` (`insert`, `update`, `get`, `ref`, `keep`).
